@@ -9,7 +9,8 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23DAE7CE'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M106 16A84 84 0 1 0 106 184V149A49 49 0 1 1 106 51V16Z' fill='%2327444D'/%3E%3Cpath d='M105 61C83.4609 61 66 78.4609 66 100C66 121.539 83.4609 139 105 139H119L154 174L174 154L139 114H188V86H139L174 46L154 26L119 61H105Z' fill='%2327444D'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/sloop-script" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -26,7 +27,7 @@
           fontFamily: {
             display: ['Unbounded', 'sans-serif'],
             sans: ['Poppins', 'sans-serif'],
-            script: ['"Alex Brush"', 'cursive']
+            script: ['"Sloop Script"', '"Sloop Script Pro"', '"Sloop"', 'cursive']
           }
         }
       }
@@ -35,7 +36,7 @@
   <style>
     body { font-family: 'Poppins', sans-serif; background-color: #F8FAF6; color: #27444D; }
     h1, h2, h3, .font-display { font-family: 'Unbounded', sans-serif; }
-    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-script { font-family: 'Sloop Script', 'Sloop Script Pro', 'Sloop', cursive; font-weight: 400; }
     .card-soft { background: #FFFFFF; border: 1px solid #DAE7CE; border-radius: 1.25rem; box-shadow: 0 4px 20px rgba(39, 68, 77, 0.04); }
     .btn-primary { background-color: #27444D; color: #FFFFFF; transition: all 0.2s; }
     .btn-primary:hover { background-color: #1c3239; transform: translateY(-1px); }
@@ -266,7 +267,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-mint shadow-xl">
       <p class="font-script text-2xl text-lavender">Uso interno</p>
       <h3 class="font-display text-lg font-bold text-petrol mb-1">Acceso al Taller</h3>
-      <p class="text-xs text-petrol/70 mb-4">Ingresa tu PIN de administradora (por defecto: <strong>1234</strong>).</p>
+      <p class="text-xs text-petrol/70 mb-4">Ingresa tu PIN de administradora para continuar.</p>
       <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="input-carolette text-center text-lg tracking-widest font-bold mb-4" onkeydown="if(event.key==='Enter') verifyPin()" />
       <div class="flex gap-2">
         <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl border border-mint text-xs font-medium text-petrol">Cancelar</button>
