@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carolette · Taller &amp; Catálogo Web</title>
+  <!-- Favicon con el isotipo oficial de Carolette -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23DAE7CE'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M106 16A84 84 0 1 0 106 184V149A49 49 0 1 1 106 51V16Z' fill='%2327444D'/%3E%3Cpath d='M105 61C83.4609 61 66 78.4609 66 100C66 121.539 83.4609 139 105 139H119L154 174L174 154L139 114H188V86H139L174 46L154 26L119 61H105Z' fill='%2327444D'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23DAE7CE'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M106 16A84 84 0 1 0 106 184V149A49 49 0 1 1 106 51V16Z' fill='%2327444D'/%3E%3Cpath d='M105 61C83.4609 61 66 78.4609 66 100C66 121.539 83.4609 139 105 139H119L154 174L174 154L139 114H188V86H139L174 46L154 26L119 61H105Z' fill='%2327444D'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: '#27444D',
+            pistachio: '#B4D59B',
+            mint: '#DAE7CE',
+            lavender: '#9389BE',
+            lilac: '#C3B9DA',
+            cream: '#F8FAF6'
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Poppins', 'sans-serif'],
+            script: ['"Alex Brush"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #F8FAF6; color: #27444D; }
+    h1, h2, h3, .font-display { font-family: 'Unbounded', sans-serif; }
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .card-soft { background: #FFFFFF; border: 1px solid #DAE7CE; border-radius: 1.25rem; box-shadow: 0 4px 20px rgba(39, 68, 77, 0.04); }
+    .btn-primary { background-color: #27444D; color: #FFFFFF; transition: all 0.2s; }
+    .btn-primary:hover { background-color: #1c3239; transform: translateY(-1px); }
+    .btn-pistachio { background-color: #B4D59B; color: #27444D; font-weight: 600; transition: all 0.2s; }
+    .btn-pistachio:hover { background-color: #a3c887; }
+    .btn-lavender { background-color: #9389BE; color: #FFFFFF; font-weight: 500; transition: all 0.2s; }
+    .btn-lavender:hover { background-color: #7f74ae; }
+    .input-carolette { width: 100%; border: 1.5px solid #DAE7CE; border-radius: 0.75rem; padding: 0.55rem 0.85rem; font-size: 0.875rem; outline: none; background: #FFFFFF; color: #27444D; }
+    .input-carolette:focus { border-color: #9389BE; box-shadow: 0 0 0 3px rgba(147, 137, 190, 0.15); }
+    @media print {
+      body * { visibility: hidden; }
+      #quote-print-area, #quote-print-area * { visibility: visible; }
+      #quote-print-area { position: fixed; left: 0; top: 0; width: 100%; margin: 0; padding: 0; box-shadow: none !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl shadow-lg text-sm font-medium transition-all"></div>
+
+  <!-- ========================================================= -->
+  <!-- VISTA PÚBLICA: CATÁLOGO WEB                               -->
+  <!-- ========================================================= -->
+  <div id="public-view" class="flex-1 flex flex-col">
+    <!-- Header Catálogo -->
+    <header class="bg-white border-b border-mint md:sticky md:top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Isotipo Oficial Carolette -->
+          <svg width="40" height="40" class="w-10 h-10 shrink-0" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M106 8A92 92 0 1 0 106 192V154A54 54 0 1 1 106 46V8Z" fill="#27444D"/>
+            <path d="M105 57C81.2518 57 62 76.2518 62 100C62 123.748 81.2518 143 105 143H120L159 182L181 160L143 116H196V84H143L181 40L159 18L120 57H105Z" fill="#27444D"/>
+          </svg>
+          <div>
+            <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-petrol block leading-none">carolette</span>
+            <span class="text-[11px] sm:text-xs text-lavender font-medium block mt-0.5">papelería artesanal · diseño editorial · sublimación</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <a href="https://instagram.com/carolette.cl" target="_blank" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-medium bg-mint/60 text-petrol hover:bg-mint transition">@carolette.cl</a>
+          <a id="header-wsp-btn" href="https://wa.me/56954206544" target="_blank" class="btn-pistachio px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-xs">
+            <span>WhatsApp Directo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner Hero -->
+    <section class="bg-gradient-to-br from-mint/70 via-cream to-lilac/30 border-b border-mint">
+      <div class="max-w-6xl mx-auto px-4 py-7 sm:py-10 md:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div class="max-w-xl">
+          <p class="font-script text-2xl sm:text-3xl text-lavender mb-1">Hecho con dedicación en Quintero</p>
+          <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-bold text-petrol leading-snug mb-2.5">Catálogo de Productos &amp; Diseño Editorial</h1>
+          <p class="text-xs sm:text-sm text-petrol/80 leading-relaxed">Explora nuestros productos disponibles con stock actualizado en tiempo real y proyectos de diseño digital. Elige lo que te guste y pídelo directo por WhatsApp.</p>
+        </div>
+        <div class="w-full md:w-80 space-y-2.5">
+          <input id="catalog-search" type="text" placeholder="Buscar producto o servicio..." class="input-carolette bg-white shadow-xs" oninput="renderPublicCatalog()" />
+          <div id="catalog-categories" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Productos -->
+    <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 flex-1 w-full">
+      <div id="public-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="public-empty-state" class="hidden text-center py-14">
+        <p class="font-display text-base text-petrol mb-1">No encontramos productos disponibles con ese filtro</p>
+        <p class="text-xs text-petrol/70">Prueba con otra categoría o escríbenos por WhatsApp para pedidos personalizados.</p>
+      </div>
+    </main>
+
+    <!-- Footer con Acceso Taller -->
+    <footer class="bg-petrol text-white/80 text-xs mt-10">
+      <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div>
+          <p class="font-semibold text-white">SERVICIOS PUBLICITARIOS CAROLINE SCARLETTE ZÚÑIGA DÍAZ E.I.R.L.</p>
+          <p class="text-white/60 mt-0.5">Quintero, Región de Valparaíso · carolette.dg@gmail.com</p>
+        </div>
+        <button onclick="openPinModal()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 transition text-xs shrink-0">
+          Acceso Taller
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL EDITAR INSUMO INVENTARIO                            -->
+  <!-- ========================================================= -->
+  <div id="edit-supply-modal" class="fixed inset-0 bg-petrol/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-mint shadow-xl space-y-4">
+      <div>
+        <p class="font-script text-2xl text-lavender">Bodega del taller</p>
+        <h3 class="font-display text-lg font-bold text-petrol">Editar Insumo</h3>
+      </div>
+      <input type="hidden" id="edit-sup-id" />
+      <div class="grid grid-cols-2 gap-3">
+        <div class="col-span-2">
+          <label class="text-xs font-medium block mb-1">Nombre del Material</label>
+          <input id="edit-sup-name" type="text" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Unidad (hoja, unid, mt)</label>
+          <input id="edit-sup-unit" type="text" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Costo Unitario Neto ($)</label>
+          <input id="edit-sup-cost" type="number" min="0" step="1" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Stock Actual</label>
+          <input id="edit-sup-stock" type="number" min="0" step="0.01" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Alerta Stock Mínimo</label>
+          <input id="edit-sup-min" type="number" min="0" step="0.01" class="input-carolette" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeEditSupplyModal()" class="flex-1 py-2.5 rounded-xl border border-mint text-xs font-medium text-petrol">Cancelar</button>
+        <button onclick="saveEditedSupply()" class="flex-1 btn-primary py-2.5 rounded-xl text-xs font-semibold">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL EDITAR PROVEEDOR                                    -->
+  <!-- ========================================================= -->
+  <div id="edit-provider-modal" class="fixed inset-0 bg-petrol/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-mint shadow-xl space-y-4">
+      <div>
+        <p class="font-script text-2xl text-lavender">Abastecimiento</p>
+        <h3 class="font-display text-lg font-bold text-petrol">Editar Proveedor</h3>
+      </div>
+      <input type="hidden" id="edit-prov-id" />
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-medium block mb-1">Nombre de la Tienda / Proveedor</label>
+          <input id="edit-prov-name" type="text" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Web / Instagram / Dirección / Teléfono</label>
+          <input id="edit-prov-contact" type="text" class="input-carolette" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeEditProviderModal()" class="flex-1 py-2.5 rounded-xl border border-mint text-xs font-medium text-petrol">Cancelar</button>
+        <button onclick="saveEditedProvider()" class="flex-1 btn-primary py-2.5 rounded-xl text-xs font-semibold">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL EDITAR COMPRA / FACTURA                             -->
+  <!-- ========================================================= -->
+  <div id="edit-purchase-modal" class="fixed inset-0 bg-petrol/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border border-mint shadow-xl space-y-4 my-6">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="font-script text-2xl text-lavender">Abastecimiento</p>
+          <h3 class="font-display text-lg font-bold text-petrol">Editar Compra / Factura</h3>
+        </div>
+        <button onclick="closeEditPurchaseModal()" class="px-2.5 py-1 rounded-lg bg-mint/50 text-xs font-bold text-petrol">✕</button>
+      </div>
+      <input type="hidden" id="edit-pur-id" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="text-xs font-medium block mb-1">Proveedor</label>
+          <select id="edit-pur-provider" class="input-carolette"></select>
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Documento</label>
+          <select id="edit-pur-doc" class="input-carolette">
+            <option value="Factura">Factura (Con IVA)</option>
+            <option value="Boleta / Sin doc">Boleta / Sin documento</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">N° Factura / Boleta (Opcional)</label>
+          <input id="edit-pur-docnum" type="text" placeholder="Ej. F-1042" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Fecha</label>
+          <input id="edit-pur-date" type="text" class="input-carolette" />
+        </div>
+        <div>
+          <label class="text-xs font-medium block mb-1">Costo Envío / Despacho ($)</label>
+          <input id="edit-pur-shipping" type="number" min="0" value="0" class="input-carolette" oninput="renderEditPurchaseItems()" />
+        </div>
+      </div>
+
+      <!-- Agregar más productos en la edición -->
+      <div class="p-3.5 rounded-2xl bg-mint/30 border border-mint space-y-2.5">
+        <p class="text-xs font-bold text-petrol">Productos incluidos en esta compra:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-6">
+            <select id="edit-pur-add-supply" class="input-carolette py-1.5 text-xs"></select>
+          </div>
+          <div class="sm:col-span-2">
+            <input id="edit-pur-add-qty" type="number" min="0.01" step="0.01" placeholder="Cant." value="1" class="input-carolette py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <input id="edit-pur-add-total" type="number" min="0" placeholder="Total $" value="0" class="input-carolette py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="button" onclick="addItemToEditPurchase()" class="btn-lavender w-full py-1.5 rounded-xl text-xs">+ Añadir</button>
+          </div>
+        </div>
+        <div id="edit-pur-items-list" class="space-y-2 pt-1 max-h-60 overflow-y-auto"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-mint">
+        <div id="edit-pur-summary" class="text-xs font-semibold text-petrol">Total Compra: $0</div>
+        <div class="flex gap-2">
+          <button onclick="closeEditPurchaseModal()" class="px-4 py-2.5 rounded-xl border border-mint text-xs font-medium text-petrol">Cancelar</button>
+          <button onclick="saveEditedPurchase()" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Guardar y Recalcular Stock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PIN ACCESO TALLER                                   -->
+  <!-- ========================================================= -->
+  <div id="pin-modal" class="fixed inset-0 bg-petrol/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-mint shadow-xl">
+      <p class="font-script text-2xl text-lavender">Uso interno</p>
+      <h3 class="font-display text-lg font-bold text-petrol mb-1">Acceso al Taller</h3>
+      <p class="text-xs text-petrol/70 mb-4">Ingresa tu PIN de administradora (por defecto: <strong>1234</strong>).</p>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="input-carolette text-center text-lg tracking-widest font-bold mb-4" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <div class="flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl border border-mint text-xs font-medium text-petrol">Cancelar</button>
+        <button onclick="verifyPin()" class="flex-1 btn-primary py-2.5 rounded-xl text-xs font-semibold">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VISTA PRIVADA: PANEL ADMINISTRACIÓN TALLER                -->
+  <!-- ========================================================= -->
+  <div id="admin-view" class="hidden min-h-screen flex-col lg:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-mint p-4 flex flex-col justify-between shrink-0 no-print">
+      <div>
+        <div class="flex items-center justify-between lg:justify-start gap-3 mb-4 lg:mb-5 px-1">
+          <div class="flex items-center gap-2.5">
+            <!-- Isotipo Oficial Carolette -->
+            <svg width="36" height="36" class="w-9 h-9 shrink-0" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M106 8A92 92 0 1 0 106 192V154A54 54 0 1 1 106 46V8Z" fill="#27444D"/>
+              <path d="M105 57C81.2518 57 62 76.2518 62 100C62 123.748 81.2518 143 105 143H120L159 182L181 160L143 116H196V84H143L181 40L159 18L120 57H105Z" fill="#27444D"/>
+            </svg>
+            <div>
+              <span class="font-display text-base font-bold text-petrol block leading-none">Carolette</span>
+              <span class="font-script text-lg text-lavender leading-none">taller &amp; estudio</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 lg:hidden">
+            <span id="cloud-badge-mobile" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pistachio text-petrol">Nube</span>
+            <button onclick="switchToPublic()" class="btn-pistachio px-3 py-1.5 rounded-xl text-xs">Ver Catálogo</button>
+          </div>
+        </div>
+
+        <button onclick="switchToPublic()" class="hidden lg:flex w-full btn-pistachio py-2.5 px-3 rounded-xl text-xs items-center justify-center gap-2 mb-5 shadow-xs">
+          <span>🌐 Ver Catálogo Web Público</span>
+        </button>
+
+        <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button onclick="showTab('dashboard')" id="nav-dashboard" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 bg-petrol text-white">
+            <span>📊 Resumen</span>
+          </button>
+          <button onclick="showTab('orders')" id="nav-orders" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 text-petrol hover:bg-mint/50">
+            <span>🛍️ Pedidos y Cotizaciones</span>
+          </button>
+          <button onclick="showTab('products')" id="nav-products" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 text-petrol hover:bg-mint/50">
+            <span>🧮 Calculadora &amp; Catálogo</span>
+          </button>
+          <button onclick="showTab('inventory')" id="nav-inventory" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 text-petrol hover:bg-mint/50">
+            <span>📦 Inventario y Merma</span>
+          </button>
+          <button onclick="showTab('purchases')" id="nav-purchases" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 text-petrol hover:bg-mint/50">
+            <span>🚚 Compras y Proveedores</span>
+          </button>
+          <button onclick="showTab('settings')" id="nav-settings" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 text-petrol hover:bg-mint/50">
+            <span>⚙️ Configuración y Nube</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Estado Sincronización Nube -->
+      <div class="hidden lg:block mt-6 p-3.5 rounded-2xl bg-mint/40 border border-mint">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-medium text-petrol/70">Sincronización:</span>
+          <span id="cloud-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pistachio text-petrol">Conectando...</span>
+        </div>
+        <div class="flex items-center gap-2 pt-1.5 border-t border-mint">
+          <div class="w-7 h-7 rounded-full bg-lavender text-white flex items-center justify-center font-bold text-xs">CS</div>
+          <div class="overflow-hidden">
+            <p class="text-xs font-semibold text-petrol truncate">Carolette EIRL</p>
+            <p class="text-[10px] text-petrol/60 truncate">RUT 78.263.291-4</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <div>
+          <p class="font-script text-2xl text-lavender">Bienvenida, Caroline</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-petrol">Resumen del Taller</h2>
+          <p class="text-xs text-petrol/70">Control financiero mensual, pedidos activos y alertas de materiales.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-soft p-5">
+            <p class="text-xs text-petrol/60 mb-1">Ventas Confirmadas (Total)</p>
+            <p id="kpi-sales" class="font-display text-xl font-bold text-petrol">$0</p>
+            <p id="kpi-sales-net" class="text-[11px] text-petrol/60 mt-1">Neto: $0 · IVA: $0</p>
+          </div>
+          <div class="card-soft p-5">
+            <p class="text-xs text-petrol/60 mb-1">Utilidad Bruta Productos</p>
+            <p id="kpi-gross" class="font-display text-xl font-bold text-emerald-700">$0</p>
+            <p class="text-[11px] text-petrol/60 mt-1">Ventas netas - costo prod.</p>
+          </div>
+          <div class="card-soft p-5 bg-mint/30">
+            <p class="text-xs text-petrol/70 mb-1">Utilidad Neta Real</p>
+            <p id="kpi-net-profit" class="font-display text-xl font-bold text-petrol">$0</p>
+            <p id="kpi-fixed-info" class="text-[11px] text-petrol/60 mt-1">Tras gastos fijos y merma</p>
+          </div>
+          <div class="card-soft p-5">
+            <p class="text-xs text-petrol/60 mb-1">Merma Acumulada</p>
+            <p id="kpi-waste" class="font-display text-xl font-bold text-rose-600">$0</p>
+            <p id="kpi-waste-count" class="text-[11px] text-petrol/60 mt-1">0 registros de falla</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-soft p-5">
+            <h3 class="font-display text-sm font-bold text-petrol mb-3">⚠️ Alertas de Stock Bajo</h3>
+            <div id="dash-low-stock" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="card-soft p-5">
+            <h3 class="font-display text-sm font-bold text-petrol mb-3">📌 Pedidos en Curso</h3>
+            <div id="dash-active-orders" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PEDIDOS Y COTIZACIONES -->
+      <section id="tab-orders" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-script text-2xl text-lavender">Ventas y documentos</p>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-petrol">Pedidos &amp; Cotizaciones</h2>
+          </div>
+        </div>
+
+        <!-- Formulario Nuevo Pedido -->
+        <div class="card-soft p-5 space-y-4">
+          <h3 class="font-display text-sm font-bold text-petrol">Registrar Nuevo Pedido / Cotización</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs font-medium block mb-1">Cliente / Empresa</label>
+              <input id="ord-client" type="text" placeholder="Ej. Esaúl Vásquez - Quintero Energía" class="input-carolette" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Correo / Teléfono Cliente</label>
+              <input id="ord-contact" type="text" placeholder="cliente@correo.cl / +569..." class="input-carolette" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Producto / Servicio</label>
+              <select id="ord-product" class="input-carolette" onchange="updateOrderPreview()"></select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Cantidad</label>
+              <input id="ord-qty" type="number" min="1" value="1" class="input-carolette" oninput="updateOrderPreview()" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Estado del Pedido</label>
+              <select id="ord-status" class="input-carolette">
+                <option value="Cotizado">Cotizado (No descuenta stock aún)</option>
+                <option value="Abonado / Pagado">Abonado / Pagado (Descuenta stock)</option>
+                <option value="En confección">En confección (Descuenta stock)</option>
+                <option value="Listo para entrega">Listo para entrega</option>
+                <option value="Entregado">Entregado</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Documento SII</label>
+              <select id="ord-doc" class="input-carolette" onchange="updateOrderPreview()">
+                <option value="Boleta">Boleta Electrónica (Con IVA)</option>
+                <option value="Factura">Factura Electrónica (Neto + IVA)</option>
+                <option value="Sin documento">Sin documento (Valor neto)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Canal de Venta</label>
+              <select id="ord-channel" class="input-carolette"></select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Entrega / Envío</label>
+              <select id="ord-delivery" class="input-carolette"></select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Notas / Detalle Cotización</label>
+              <input id="ord-notes" type="text" placeholder="Ej. Incluye diseño único + aplicación de nombres" class="input-carolette" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-mint">
+            <div id="ord-price-preview" class="text-xs font-semibold text-petrol">Neto: $0 · IVA: $0 · Total: $0</div>
+            <button onclick="addOrder()" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Guardar Pedido / Cotización</button>
+          </div>
+        </div>
+
+        <!-- Lista de Pedidos -->
+        <div class="card-soft p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[600px]">
+            <thead>
+              <tr class="border-b border-mint text-petrol/70">
+                <th class="py-2.5 px-2">Fecha</th>
+                <th class="py-2.5 px-2">Cliente</th>
+                <th class="py-2.5 px-2">Detalle</th>
+                <th class="py-2.5 px-2">Canal / Entrega</th>
+                <th class="py-2.5 px-2">Doc / Total</th>
+                <th class="py-2.5 px-2">Estado</th>
+                <th class="py-2.5 px-2 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body" class="divide-y divide-mint/60"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: CALCULADORA Y CATÁLOGO -->
+      <section id="tab-products" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-script text-2xl text-lavender">Recetas y precios</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-petrol">Calculadora de Precios &amp; Catálogo</h2>
+          <p class="text-xs text-petrol/70">Separa insumos netos, impresión y minutos de trabajo (luz/agua incluidos).</p>
+        </div>
+
+        <div class="card-soft p-5 space-y-4">
+          <h3 class="font-display text-sm font-bold text-petrol">Crear / Calcular Nuevo Producto</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs font-medium block mb-1">Nombre del Producto</label>
+              <input id="prod-name" type="text" placeholder="Ej. Diploma Enmarcado A4" class="input-carolette" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Categoría</label>
+              <select id="prod-category" class="input-carolette">
+                <option value="Papelería">Papelería</option>
+                <option value="Sublimación">Sublimación</option>
+                <option value="Diseño Editorial / Digital">Diseño Editorial / Digital</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Tipo de Producto</label>
+              <select id="prod-type" class="input-carolette" onchange="recalcProductForm()">
+                <option value="physical">Físico (Usa insumos / oculta sin stock)</option>
+                <option value="digital">Digital / Servicio (Siempre visible)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Costo Impresión Separado ($)</label>
+              <input id="prod-print-cost" type="number" min="0" value="0" class="input-carolette" oninput="recalcProductForm()" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Minutos de Trabajo (Luz/agua incl.)</label>
+              <input id="prod-minutes" type="number" min="0" value="15" class="input-carolette" oninput="recalcProductForm()" />
+            </div>
+            <div>
+              <label class="text-xs font-medium block mb-1">Margen de Ganancia (%)</label>
+              <input id="prod-margin" type="number" min="0" value="50" class="input-carolette" oninput="recalcProductForm()" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-xs font-medium block mb-1">Descripción para el Catálogo Web</label>
+              <input id="prod-desc" type="text" placeholder="Ej. Diseño personalizado + impresión alta calidad en papel opalina." class="input-carolette" />
+            </div>
+            <div class="flex items-center gap-2 pt-2 md:pt-5">
+              <input id="prod-public" type="checkbox" checked class="w-4 h-4 accent-petrol" />
+              <label for="prod-public" class="text-xs font-medium">Mostrar en Catálogo Web</label>
+            </div>
+          </div>
+
+          <!-- Constructor de Receta de Insumos -->
+          <div id="recipe-builder" class="p-4 rounded-2xl bg-mint/30 border border-mint space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-petrol">Receta de Insumos Netos (Descuento automático por unidad):</span>
+              <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                <select id="recipe-supply-select" class="input-carolette py-1.5 text-xs flex-1 sm:w-48"></select>
+                <input id="recipe-supply-qty" type="number" step="0.01" min="0.01" value="1" class="input-carolette py-1.5 text-xs w-20" />
+                <button type="button" onclick="addRecipeItem()" class="btn-lavender px-3 py-1.5 rounded-xl text-xs">+ Agregar</button>
+              </div>
+            </div>
+            <div id="recipe-items-list" class="flex flex-wrap gap-2 text-xs"></div>
+          </div>
+
+          <!-- Desglose en vivo -->
+          <div class="p-4 rounded-2xl bg-petrol text-white flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-0.5 text-xs">
+              <p class="text-white/70">Insumos Netos: <strong id="calc-supplies">$0</strong> · Impresión: <strong id="calc-print">$0</strong> · Mano Obra: <strong id="calc-labor">$0</strong></p>
+              <p class="text-pistachio font-semibold">Costo Total Fabricación: <span id="calc-total-cost">$0</span></p>
+            </div>
+            <div class="sm:text-right">
+              <p class="text-xs text-white/80">Precio Venta Neto: <strong id="calc-net-price">$0</strong></p>
+              <p class="font-display text-base sm:text-lg font-bold text-pistachio">PVP con IVA (19%): <span id="calc-final-price">$0</span></p>
+            </div>
+            <button onclick="saveProduct()" class="btn-pistachio px-5 py-2.5 rounded-xl text-xs font-bold w-full sm:w-auto">Guardar Producto</button>
+          </div>
+        </div>
+
+        <!-- Lista de Productos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="admin-products-list"></div>
+      </section>
+
+      <!-- TAB 4: INVENTARIO Y MERMA -->
+      <section id="tab-inventory" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-script text-2xl text-lavender">Bodega del taller</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-petrol">Inventario de Insumos &amp; Merma</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Nuevo Insumo -->
+          <div class="card-soft p-5 space-y-3">
+            <h3 class="font-display text-sm font-bold text-petrol">Agregar Insumo Nuevo</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="col-span-2">
+                <label class="text-xs font-medium block mb-1">Nombre del Material</label>
+                <input id="sup-name" type="text" placeholder="Ej. Hoja Opalina 200g A4" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Unidad (hoja, unid, mt)</label>
+                <input id="sup-unit" type="text" value="unid" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Costo Unitario Neto ($)</label>
+                <input id="sup-cost" type="number" min="0" value="100" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Stock Inicial</label>
+                <input id="sup-stock" type="number" min="0" value="50" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Alerta Stock Mínimo</label>
+                <input id="sup-min" type="number" min="0" value="10" class="input-carolette" />
+              </div>
+            </div>
+            <button onclick="addSupply()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold">Guardar Insumo</button>
+          </div>
+
+          <!-- Registrar Merma -->
+          <div class="card-soft p-5 space-y-3 border-rose-200 bg-rose-50/30">
+            <h3 class="font-display text-sm font-bold text-rose-800">⚠️ Registrar Merma (Falla impresión / corte)</h3>
+            <p class="text-xs text-petrol/70">Descuenta inmediatamente del inventario y suma el costo perdido al resumen mensual.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="col-span-2">
+                <label class="text-xs font-medium block mb-1">Insumo Dañado</label>
+                <select id="waste-supply" class="input-carolette"></select>
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Cantidad Perdida</label>
+                <input id="waste-qty" type="number" min="0.1" step="0.1" value="1" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Motivo</label>
+                <input id="waste-reason" type="text" placeholder="Ej. Atasco Epson / Sublimación quemada" class="input-carolette" />
+              </div>
+            </div>
+            <button onclick="addWaste()" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Descontar Merma</button>
+          </div>
+        </div>
+
+        <!-- Tabla de Insumos -->
+        <div class="card-soft p-5 overflow-x-auto">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-sm font-bold text-petrol">Listado de Insumos</h3>
+            <span class="text-[11px] text-petrol/60">Desliza a la derecha en celular para editar o eliminar</span>
+          </div>
+          <table class="w-full text-left border-collapse text-xs min-w-[560px]">
+            <thead>
+              <tr class="border-b border-mint text-petrol/70">
+                <th class="py-2.5 px-2">Insumo</th>
+                <th class="py-2.5 px-2">Stock Actual</th>
+                <th class="py-2.5 px-2">Mínimo</th>
+                <th class="py-2.5 px-2">Costo Unit. Neto</th>
+                <th class="py-2.5 px-2 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="supplies-table-body" class="divide-y divide-mint/60"></tbody>
+          </table>
+        </div>
+
+        <!-- Historial de Mermas -->
+        <div class="card-soft p-5 space-y-3">
+          <h3 class="font-display text-sm font-bold text-petrol">Historial de Mermas Registradas</h3>
+          <div id="waste-history-list" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: COMPRAS Y PROVEEDORES -->
+      <section id="tab-purchases" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-script text-2xl text-lavender">Abastecimiento</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-petrol">Compras &amp; Proveedores</h2>
+          <p class="text-xs text-petrol/70">Administra tus proveedores, registra compras o facturas con múltiples productos y prorratea el costo de envío.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Proveedores (Editables) -->
+          <div class="card-soft p-5 space-y-3 h-fit">
+            <h3 class="font-display text-sm font-bold text-petrol">Directorio de Proveedores</h3>
+            <input id="prov-name" type="text" placeholder="Nombre tienda (Ej. Meiggs / De Todo y Más)" class="input-carolette" />
+            <input id="prov-contact" type="text" placeholder="Web / Instagram / Dirección" class="input-carolette" />
+            <button onclick="addProvider()" class="btn-lavender w-full py-2 rounded-xl text-xs">Agregar Proveedor</button>
+            <div id="providers-list" class="space-y-2 pt-2 text-xs"></div>
+          </div>
+
+          <!-- Registrar Compra Multi-Producto -->
+          <div class="lg:col-span-2 card-soft p-5 space-y-4">
+            <h3 class="font-display text-sm font-bold text-petrol">Registrar Compra / Factura</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="text-xs font-medium block mb-1">Proveedor</label>
+                <select id="pur-provider" class="input-carolette"></select>
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Documento</label>
+                <select id="pur-doc" class="input-carolette" onchange="renderPurchaseCart()">
+                  <option value="Factura">Factura (Con IVA)</option>
+                  <option value="Boleta / Sin doc">Boleta / Sin documento</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">N° Factura / Boleta (Opcional)</label>
+                <input id="pur-docnum" type="text" placeholder="Ej. F-1042" class="input-carolette" />
+              </div>
+            </div>
+
+            <!-- Constructor de Ítems de la Compra -->
+            <div class="p-4 rounded-2xl bg-mint/30 border border-mint space-y-3">
+              <span class="text-xs font-bold text-petrol block">Agregar productos a esta compra / factura:</span>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                <div class="sm:col-span-5">
+                  <label class="text-[11px] font-medium block mb-1">Insumo</label>
+                  <select id="pur-supply" class="input-carolette py-1.5 text-xs"></select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-[11px] font-medium block mb-1">Cantidad</label>
+                  <input id="pur-qty" type="number" min="0.01" step="0.01" value="100" class="input-carolette py-1.5 text-xs" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="text-[11px] font-medium block mb-1">Total Ítem ($)</label>
+                  <input id="pur-total" type="number" min="0" value="6500" class="input-carolette py-1.5 text-xs" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="button" onclick="addPurchaseItemToCart()" class="btn-lavender w-full py-2 rounded-xl text-xs">+ Añadir</button>
+                </div>
+              </div>
+
+              <!-- Lista de ítems en el carrito actual -->
+              <div id="pur-cart-list" class="space-y-1.5 text-xs"></div>
+            </div>
+
+            <!-- Envío y Resumen Total -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center pt-1">
+              <div>
+                <label class="text-xs font-medium block mb-1">Costo Envío / Despacho Total ($)</label>
+                <input id="pur-shipping" type="number" min="0" value="0" class="input-carolette" oninput="renderPurchaseCart()" />
+              </div>
+              <div class="p-3 rounded-2xl bg-petrol text-white flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] text-white/70 block">Total Compra (con envío)</span>
+                  <span id="pur-cart-grand-total" class="font-display text-base font-bold text-pistachio">$0</span>
+                </div>
+                <button onclick="registerPurchase()" class="btn-pistachio px-4 py-2.5 rounded-xl text-xs font-bold">Guardar Compra</button>
+              </div>
+            </div>
+
+            <!-- Historial Editable de Compras -->
+            <div class="pt-4 border-t border-mint">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold text-petrol">Historial de Compras / Facturas</h4>
+                <span class="text-[11px] text-petrol/60">Puedes editar o eliminar cualquier compra</span>
+              </div>
+              <div id="purchases-history" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CONFIGURACIÓN Y NUBE -->
+      <section id="tab-settings" class="tab-panel hidden space-y-6">
+        <div>
+          <p class="font-script text-2xl text-lavender">Personalización y Nube</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-petrol">Configuración del Taller</h2>
+          <p class="text-xs text-petrol/70">Edita tus tarifas, PIN de seguridad, canales de venta y formas de entrega.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Parámetros Generales -->
+          <div class="card-soft p-5 space-y-3">
+            <h3 class="font-display text-sm font-bold text-petrol">Parámetros de Costos, PIN y Cotización</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-medium block mb-1">Valor Minuto ($)</label>
+                <input id="set-minute" type="number" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">% IVA</label>
+                <input id="set-iva" type="number" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">Gastos Fijos Mensuales ($)</label>
+                <input id="set-fixed" type="number" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">PIN Acceso Admin</label>
+                <input id="set-pin" type="text" class="input-carolette font-bold" />
+              </div>
+              <div class="col-span-2">
+                <label class="text-xs font-medium block mb-1">Razón Social Cotización</label>
+                <input id="set-company" type="text" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">RUT Empresa</label>
+                <input id="set-rut" type="text" class="input-carolette" />
+              </div>
+              <div>
+                <label class="text-xs font-medium block mb-1">WhatsApp Negocio</label>
+                <input id="set-wsp" type="text" class="input-carolette" />
+              </div>
+              <div class="col-span-2">
+                <label class="text-xs font-medium block mb-1">Datos Transferencia Bancaria</label>
+                <textarea id="set-bank" rows="4" class="input-carolette text-xs"></textarea>
+              </div>
+              <div class="col-span-2">
+                <label class="text-xs font-medium block mb-1">Condiciones al pie de Cotización</label>
+                <textarea id="set-terms" rows="2" class="input-carolette text-xs"></textarea>
+              </div>
+            </div>
+            <button onclick="saveSettings()" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Guardar Parámetros</button>
+          </div>
+
+          <!-- Nube Firebase & Listas Editables -->
+          <div class="space-y-6">
+            <div class="card-soft p-5 space-y-3 bg-mint/25">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-sm font-bold text-petrol">Sincronización Nube (Firebase)</h3>
+                <span id="settings-cloud-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pistachio text-petrol">Conectado</span>
+              </div>
+              <p class="text-xs text-petrol/75">Tus credenciales de <strong>carolette-taller</strong> ya están integradas por defecto en este archivo. Todos tus dispositivos y el catálogo público sincronizan automáticamente.</p>
+              <textarea id="firebase-config-input" rows="4" class="input-carolette font-mono text-[11px] bg-white"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="connectCustomFirebase()" class="btn-primary px-4 py-2 rounded-xl text-xs">Reconectar / Actualizar Config</button>
+                <button onclick="exportBackup()" class="btn-pistachio px-4 py-2 rounded-xl text-xs">Descargar Respaldo JSON</button>
+              </div>
+            </div>
+
+            <div class="card-soft p-5 space-y-3">
+              <h3 class="font-display text-sm font-bold text-petrol">Canales de Venta (Editables)</h3>
+              <div class="flex gap-2">
+                <input id="new-channel" type="text" placeholder="Ej. Feria Fomento Productivo" class="input-carolette" />
+                <button onclick="addListOption('channels', 'new-channel')" class="btn-lavender px-4 rounded-xl text-xs">Agregar</button>
+              </div>
+              <div id="channels-tags" class="flex flex-wrap gap-1.5"></div>
+
+              <h3 class="font-display text-sm font-bold text-petrol pt-3 border-t border-mint">Formas de Entrega (Editables)</h3>
+              <div class="flex gap-2">
+                <input id="new-delivery" type="text" placeholder="Ej. Retiro en Quintero" class="input-carolette" />
+                <button onclick="addListOption('deliveries', 'new-delivery')" class="btn-lavender px-4 rounded-xl text-xs">Agregar</button>
+              </div>
+              <div id="deliveries-tags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL COTIZACIÓN IMPRIMIBLE ESTILO CAROLETTE              -->
+  <!-- ========================================================= -->
+  <div id="quote-modal" class="fixed inset-0 bg-petrol/60 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-6">
+      <div class="p-3 bg-petrol text-white flex items-center justify-between no-print">
+        <span class="text-xs font-semibold">Vista Previa Cotización Carolette</span>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="btn-pistachio px-4 py-1.5 rounded-lg text-xs font-bold">🖨️ Imprimir / Guardar PDF</button>
+          <button onclick="closeQuoteModal()" class="px-3 py-1.5 rounded-lg bg-white/15 text-xs">Cerrar</button>
+        </div>
+      </div>
+
+      <!-- Hoja de Cotización -->
+      <div id="quote-print-area" class="grid grid-cols-12 min-h-[780px] bg-white text-petrol">
+        <!-- Barra Lateral Lavanda -->
+        <div class="col-span-4 bg-lavender text-white p-6 flex flex-col justify-between">
+          <div>
+            <div class="grid grid-cols-3 gap-1.5 w-28 mb-8 opacity-85">
+              <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+              <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+              <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+              <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+              <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+              <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+            </div>
+            <div class="space-y-2 text-[11px] leading-relaxed">
+              <p id="q-company" class="font-bold uppercase tracking-wide">CAROLINE SCARLETTE ZÚÑIGA DÍAZ E.I.R.L.</p>
+              <p id="q-rut">78.263.291-4</p>
+              <p id="q-wsp">+56 9 5420 6544</p>
+              <p>carolette.dg@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 w-28 opacity-85">
+            <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-mint"></div>
+          </div>
+        </div>
+
+        <!-- Cuerpo Cotización -->
+        <div class="col-span-8 p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-right mb-8">
+              <h2 class="font-display text-3xl font-bold text-petrol">Cotización</h2>
+              <p class="text-xs text-petrol/80 mt-1">Fecha: <span id="q-date"></span></p>
+              <p class="text-xs text-petrol/80">Válido hasta: <span id="q-valid"></span></p>
+            </div>
+
+            <div class="mb-6 text-xs space-y-0.5">
+              <p class="font-bold text-petrol/70">DIRIGIDO A:</p>
+              <p id="q-client" class="font-semibold text-sm text-petrol"></p>
+              <p id="q-contact" class="text-petrol/80"></p>
+            </div>
+
+            <table class="w-full text-xs mb-6">
+              <thead>
+                <tr class="bg-pistachio text-petrol font-bold">
+                  <th class="py-2 px-3 text-left">DESCRIPCIÓN</th>
+                  <th class="py-2 px-2 text-center">UN.</th>
+                  <th class="py-2 px-3 text-right">VALOR</th>
+                  <th class="py-2 px-3 text-right">SUBTOTAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-mint">
+                  <td class="py-3 px-3">
+                    <p id="q-item-name" class="font-semibold"></p>
+                    <p id="q-item-notes" class="italic text-petrol/75 text-[11px] mt-1"></p>
+                  </td>
+                  <td id="q-item-qty" class="py-3 px-2 text-center"></td>
+                  <td id="q-item-unit" class="py-3 px-3 text-right"></td>
+                  <td id="q-item-sub" class="py-3 px-3 text-right font-medium"></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="flex justify-end mb-6">
+              <div class="w-56 text-xs space-y-1.5">
+                <div class="flex justify-between px-3">
+                  <span>NETO</span>
+                  <span id="q-net"></span>
+                </div>
+                <div class="flex justify-between px-3">
+                  <span>IVA (19%)</span>
+                  <span id="q-iva"></span>
+                </div>
+                <div class="flex justify-between bg-pistachio px-3 py-2 font-bold text-sm">
+                  <span>TOTAL</span>
+                  <span id="q-total"></span>
+                </div>
+              </div>
+            </div>
+
+            <p id="q-terms" class="text-[11px] text-petrol/80 border-t border-mint pt-4 leading-relaxed"></p>
+          </div>
+
+          <div class="text-[11px] text-petrol/85 pt-6">
+            <p class="font-bold text-petrol mb-1">DATOS DE TRANSFERENCIA</p>
+            <pre id="q-bank" class="font-sans whitespace-pre-line leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FIREBASE SDK + LÓGICA DE APLICACIÓN                       -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBUeh9v6mtG0dkfeYSfs2ImfIrr48tsyUQ",
+      authDomain: "carolette-taller.firebaseapp.com",
+      projectId: "carolette-taller",
+      storageBucket: "carolette-taller.firebasestorage.app",
+      messagingSenderId: "979611966230",
+      appId: "1:979611966230:web:c4e4591e51d1563d644e37"
+    };
+
+    const DEFAULT_STATE = {
+      settings: {
+        minuteRate: 140,
+        ivaRate: 19,
+        fixedMonthly: 35000,
+        pin: "1234",
+        company: "CAROLINE SCARLETTE ZÚÑIGA DÍAZ E.I.R.L.",
+        rut: "78.263.291-4",
+        whatsapp: "+56 9 5420 6544",
+        bank: [
+          "SERVICIOS PUBLICITARIOS CAROLINE SCARLETTE ZÚÑIGA DÍAZ E.I.R.L.",
+          "78.263.291-4",
+          "Banco de Chile · Cuenta Vista",
+          "00-013-70252-87",
+          "carolette.dg@gmail.com"
+        ].join("\n"),
+        terms: "Para comenzar el proyecto se requiere el 50% de abono y el detalle definitivo de textos/nombres o línea gráfica.",
+        channels: ["Instagram @carolette.cl", "Catálogo Web", "Feria Fomento Productivo", "Encargo Directo"],
+        deliveries: ["Retiro en Quintero", "Envío por Courier", "Entrega en Feria"]
+      },
+      supplies: [
+        { id: "sup1", name: "Hoja Opalina 200g A4", unit: "hoja", cost: 85, stock: 120, min: 20 },
+        { id: "sup2", name: "Marco Diploma A4", unit: "unid", cost: 2200, stock: 25, min: 5 },
+        { id: "sup3", name: "Taza Cerámica Sublimable 11oz", unit: "unid", cost: 1350, stock: 18, min: 6 }
+      ],
+      providers: [
+        { id: "prov1", name: "De Todo y Más", contact: "Insumos sublimación" },
+        { id: "prov2", name: "Distribuidora Meiggs", contact: "Papelería y marcos" }
+      ],
+      products: [
+        {
+          id: "prod1",
+          name: "Diploma Enmarcado A4 Personalizado",
+          category: "Papelería",
+          type: "physical",
+          printCost: 350,
+          minutes: 12,
+          margin: 55,
+          desc: "Diseño único personalizado, impresión alta definición en opalina 200g y marco A4 incluido.",
+          showPublic: true,
+          recipe: [
+            { supplyId: "sup1", qty: 1 },
+            { supplyId: "sup2", qty: 1 }
+          ]
+        },
+        {
+          id: "prod2",
+          name: "Taza Sublimada Personalizada",
+          category: "Sublimación",
+          type: "physical",
+          printCost: 400,
+          minutes: 15,
+          margin: 60,
+          desc: "Taza cerámica 11oz estampada a todo color con tu diseño, foto o frase favorita.",
+          showPublic: true,
+          recipe: [
+            { supplyId: "sup3", qty: 1 }
+          ]
+        },
+        {
+          id: "prod3",
+          name: "Pack Identidad Visual Emprendedora",
+          category: "Diseño Editorial / Digital",
+          type: "digital",
+          printCost: 0,
+          minutes: 360,
+          margin: 65,
+          desc: "Logotipo principal, submarca, paleta cromática, tipografías y plantillas editables para redes.",
+          showPublic: true,
+          recipe: []
+        }
+      ],
+      orders: [],
+      purchases: [],
+      wastes: []
+    };
+
+    let state = JSON.parse(localStorage.getItem("carolette_state_v2")) || structuredClone(DEFAULT_STATE);
+    let tempRecipe = [];
+    let tempPurchaseCart = [];
+    let editPurchaseItems = [];
+    let selectedCategory = "Todas";
+    let db = null;
+    let isRemoteUpdate = false;
+
+    function formatCLP(num) {
+      return "$" + Math.round(Number(num) || 0).toLocaleString("es-CL");
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = `fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold ${isError ? "bg-rose-600 text-white" : "bg-petrol text-pistachio"}`;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    function updateCloudBadges(connected, label) {
+      const b1 = document.getElementById("cloud-badge");
+      const b2 = document.getElementById("settings-cloud-status");
+      const b3 = document.getElementById("cloud-badge-mobile");
+      if (b1) {
+        b1.textContent = label;
+        b1.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold ${connected ? "bg-pistachio text-petrol" : "bg-amber-200 text-amber-900"}`;
+      }
+      if (b2) {
+        b2.textContent = label;
+        b2.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${connected ? "bg-pistachio text-petrol" : "bg-amber-200 text-amber-900"}`;
+      }
+      if (b3) {
+        b3.textContent = connected ? "Nube OK" : "Local";
+        b3.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold ${connected ? "bg-pistachio text-petrol" : "bg-amber-200 text-amber-900"}`;
+      }
+    }
+
+    async function initFirebase(customConfig = null) {
+      try {
+        const savedCfg = customConfig || JSON.parse(localStorage.getItem("carolette_fb_cfg") || "null") || DEFAULT_FIREBASE_CONFIG;
+        document.getElementById("firebase-config-input").value = JSON.stringify(savedCfg, null, 2);
+        const app = initializeApp(savedCfg, "caroletteApp_" + Date.now());
+        db = getFirestore(app);
+        const docRef = doc(db, "carolette_taller", "main_state");
+
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          state = { ...structuredClone(DEFAULT_STATE), ...snap.data() };
+          localStorage.setItem("carolette_state_v2", JSON.stringify(state));
+        } else {
+          await setDoc(docRef, state);
+        }
+
+        onSnapshot(docRef, (docSnap) => {
+          if (docSnap.exists() && !docSnap.metadata.hasPendingWrites) {
+            isRemoteUpdate = true;
+            state = { ...structuredClone(DEFAULT_STATE), ...docSnap.data() };
+            localStorage.setItem("carolette_state_v2", JSON.stringify(state));
+            renderAll();
+            isRemoteUpdate = false;
+          }
+        });
+
+        updateCloudBadges(true, "Nube Activa");
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        updateCloudBadges(false, "Modo Local");
+      }
+    }
+
+    async function saveState() {
+      localStorage.setItem("carolette_state_v2", JSON.stringify(state));
+      renderAll();
+      if (db && !isRemoteUpdate) {
+        try {
+          await setDoc(doc(db, "carolette_taller", "main_state"), state);
+        } catch (e) {
+          console.error("Error guardando en Firestore:", e);
+        }
+      }
+    }
+
+    function getProductMetrics(prod) {
+      let suppliesCost = 0;
+      let maxStock = Infinity;
+      (prod.recipe || []).forEach(item => {
+        const sup = state.supplies.find(s => s.id === item.supplyId);
+        if (sup) {
+          suppliesCost += sup.cost * item.qty;
+          const possible = Math.floor(sup.stock / item.qty);
+          if (possible < maxStock) maxStock = possible;
+        } else {
+          maxStock = 0;
+        }
+      });
+      if (prod.type === "digital") maxStock = 999;
+      if (prod.type === "physical" && (!prod.recipe || prod.recipe.length === 0)) maxStock = 10;
+
+      const laborCost = (Number(prod.minutes) || 0) * (Number(state.settings.minuteRate) || 140);
+      const printCost = Number(prod.printCost) || 0;
+      const totalCost = suppliesCost + printCost + laborCost;
+      const netPrice = totalCost * (1 + (Number(prod.margin) || 0) / 100);
+      const finalPrice = netPrice * (1 + (Number(state.settings.ivaRate) || 19) / 100);
+
+      return { suppliesCost, laborCost, printCost, totalCost, netPrice, finalPrice, availableStock: maxStock };
+    }
+
+    // --- CATÁLOGO PÚBLICO ---
+    window.renderPublicCatalog = function () {
+      const wspClean = (state.settings.whatsapp || "+56954206544").replace(/\D/g, "");
+      document.getElementById("header-wsp-btn").href = `https://wa.me/${wspClean}`;
+
+      const categories = ["Todas", "Papelería", "Sublimación", "Diseño Editorial / Digital"];
+      document.getElementById("catalog-categories").innerHTML = categories.map(cat => `
+        <button onclick="window.setCatalogCategory('${cat}')" class="px-3 py-1 rounded-full text-xs font-medium transition ${selectedCategory === cat ? "bg-petrol text-white" : "bg-white text-petrol border border-mint hover:bg-mint/50"}">${cat}</button>
+      `).join("");
+
+      const q = (document.getElementById("catalog-search").value || "").toLowerCase();
+      const urlParamProd = new URLSearchParams(window.location.search).get("producto");
+
+      const visibleProducts = state.products.filter(p => {
+        if (!p.showPublic) return false;
+        const m = getProductMetrics(p);
+        if (p.type === "physical" && m.availableStock <= 0) return false;
+        if (selectedCategory !== "Todas" && p.category !== selectedCategory) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !(p.desc || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById("public-catalog-grid");
+      const empty = document.getElementById("public-empty-state");
+
+      if (visibleProducts.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = visibleProducts.map(p => {
+        const m = getProductMetrics(p);
+        const isHighlighted = urlParamProd === p.id;
+        const msg = encodeURIComponent(`Hola Carolette! Me interesa pedir: *${p.name}* (${formatCLP(m.finalPrice)} IVA incl.). ¿Me das más info?`);
+        return `
+          <div class="card-soft p-5 flex flex-col justify-between transition ${isHighlighted ? "ring-2 ring-lavender" : ""}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-mint text-petrol">${p.category}</span>
+                <span class="text-[11px] font-medium ${p.type === "digital" ? "text-lavender" : "text-emerald-700"}">
+                  ${p.type === "digital" ? "✨ A pedido / Digital" : `✓ Disponible (${m.availableStock})`}
+                </span>
+              </div>
+              <h3 class="font-display text-base font-bold text-petrol mb-2">${p.name}</h3>
+              <p class="text-xs text-petrol/75 leading-relaxed mb-4">${p.desc || "Confeccionado a mano por Carolette."}</p>
+            </div>
+            <div class="pt-3 border-t border-mint flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-petrol/60 block">Valor IVA incluido</span>
+                <span class="font-display text-lg font-bold text-petrol">${formatCLP(m.finalPrice)}</span>
+              </div>
+              <a href="https://wa.me/${wspClean}?text=${msg}" target="_blank" class="btn-pistachio px-4 py-2.5 rounded-xl text-xs shadow-xs">
+                Pedir por WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.setCatalogCategory = (cat) => {
+      selectedCategory = cat;
+      renderPublicCatalog();
+    };
+
+    // --- NAVEGACIÓN Y PIN ---
+    window.openPinModal = () => {
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-modal").classList.remove("hidden");
+      document.getElementById("pin-modal").classList.add("flex");
+      document.getElementById("pin-input").focus();
+    };
+    window.closePinModal = () => {
+      document.getElementById("pin-modal").classList.add("hidden");
+      document.getElementById("pin-modal").classList.remove("flex");
+    };
+    window.verifyPin = () => {
+      const val = document.getElementById("pin-input").value.trim();
+      if (val === String(state.settings.pin || "1234")) {
+        closePinModal();
+        document.getElementById("public-view").classList.add("hidden");
+        document.getElementById("admin-view").classList.remove("hidden");
+        document.getElementById("admin-view").classList.add("flex");
+        renderAll();
+      } else {
+        showToast("PIN incorrecto", true);
+      }
+    };
+    window.switchToPublic = () => {
+      document.getElementById("admin-view").classList.add("hidden");
+      document.getElementById("admin-view").classList.remove("flex");
+      document.getElementById("public-view").classList.remove("hidden");
+      renderPublicCatalog();
+    };
+    window.showTab = (tabName) => {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.className = "nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 text-petrol hover:bg-mint/50";
+      });
+      document.getElementById("nav-" + tabName).className = "nav-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-2.5 bg-petrol text-white";
+    };
+
+    // --- CALCULADORA Y PRODUCTOS ---
+    window.addRecipeItem = () => {
+      const supplyId = document.getElementById("recipe-supply-select").value;
+      const qty = parseFloat(document.getElementById("recipe-supply-qty").value) || 1;
+      if (!supplyId) return;
+      const existing = tempRecipe.find(r => r.supplyId === supplyId);
+      if (existing) existing.qty += qty;
+      else tempRecipe.push({ supplyId, qty });
+      renderRecipeBuilder();
+      recalcProductForm();
+    };
+    window.removeRecipeItem = (idx) => {
+      tempRecipe.splice(idx, 1);
+      renderRecipeBuilder();
+      recalcProductForm();
+    };
+    function renderRecipeBuilder() {
+      document.getElementById("recipe-items-list").innerHTML = tempRecipe.map((r, i) => {
+        const sup = state.supplies.find(s => s.id === r.supplyId);
+        return `<span class="px-2.5 py-1 rounded-full bg-white border border-mint text-petrol flex items-center gap-1.5">
+          ${r.qty} ${sup ? sup.unit : ""} · ${sup ? sup.name : "Insumo"}
+          <button onclick="removeRecipeItem(${i})" class="text-rose-600 font-bold">×</button>
+        </span>`;
+      }).join("");
+    }
+    window.recalcProductForm = () => {
+      const tempProd = {
+        type: document.getElementById("prod-type").value,
+        printCost: parseFloat(document.getElementById("prod-print-cost").value) || 0,
+        minutes: parseFloat(document.getElementById("prod-minutes").value) || 0,
+        margin: parseFloat(document.getElementById("prod-margin").value) || 0,
+        recipe: tempRecipe
+      };
+      const m = getProductMetrics(tempProd);
+      document.getElementById("calc-supplies").textContent = formatCLP(m.suppliesCost);
+      document.getElementById("calc-print").textContent = formatCLP(m.printCost);
+      document.getElementById("calc-labor").textContent = formatCLP(m.laborCost);
+      document.getElementById("calc-total-cost").textContent = formatCLP(m.totalCost);
+      document.getElementById("calc-net-price").textContent = formatCLP(m.netPrice);
+      document.getElementById("calc-final-price").textContent = formatCLP(m.finalPrice);
+    };
+    window.saveProduct = () => {
+      const name = document.getElementById("prod-name").value.trim();
+      if (!name) return showToast("Escribe un nombre para el producto", true);
+      state.products.unshift({
+        id: "prod_" + Date.now(),
+        name,
+        category: document.getElementById("prod-category").value,
+        type: document.getElementById("prod-type").value,
+        printCost: parseFloat(document.getElementById("prod-print-cost").value) || 0,
+        minutes: parseFloat(document.getElementById("prod-minutes").value) || 0,
+        margin: parseFloat(document.getElementById("prod-margin").value) || 50,
+        desc: document.getElementById("prod-desc").value.trim(),
+        showPublic: document.getElementById("prod-public").checked,
+        recipe: [...tempRecipe]
+      });
+      document.getElementById("prod-name").value = "";
+      document.getElementById("prod-desc").value = "";
+      tempRecipe = [];
+      renderRecipeBuilder();
+      recalcProductForm();
+      saveState();
+      showToast("Producto guardado en catálogo");
+    };
+    window.toggleProductPublic = (id) => {
+      const p = state.products.find(x => x.id === id);
+      if (p) { p.showPublic = !p.showPublic; saveState(); }
+    };
+    window.copyProductLink = (id) => {
+      const base = window.location.href.split("?")[0];
+      const link = `${base}?producto=${id}`;
+      navigator.clipboard.writeText(link);
+      showToast("Enlace copiado para WhatsApp Business");
+    };
+    window.deleteProduct = (id) => {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      showToast("Producto eliminado");
+    };
+
+    // --- INVENTARIO Y MERMA (CREAR, EDITAR Y ELIMINAR) ---
+    window.addSupply = () => {
+      const name = document.getElementById("sup-name").value.trim();
+      if (!name) return showToast("Ingresa el nombre del insumo", true);
+      state.supplies.push({
+        id: "sup_" + Date.now(),
+        name,
+        unit: document.getElementById("sup-unit").value.trim() || "unid",
+        cost: parseFloat(document.getElementById("sup-cost").value) || 0,
+        stock: parseFloat(document.getElementById("sup-stock").value) || 0,
+        min: parseFloat(document.getElementById("sup-min").value) || 5
+      });
+      document.getElementById("sup-name").value = "";
+      saveState();
+      showToast("Insumo agregado al inventario");
+    };
+    window.adjustStock = (id, delta) => {
+      const s = state.supplies.find(x => x.id === id);
+      if (s) {
+        s.stock = Math.max(0, Number((s.stock + delta).toFixed(2)));
+        saveState();
+      }
+    };
+    window.openEditSupply = (id) => {
+      const s = state.supplies.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("edit-sup-id").value = s.id;
+      document.getElementById("edit-sup-name").value = s.name;
+      document.getElementById("edit-sup-unit").value = s.unit;
+      document.getElementById("edit-sup-cost").value = s.cost;
+      document.getElementById("edit-sup-stock").value = s.stock;
+      document.getElementById("edit-sup-min").value = s.min;
+      document.getElementById("edit-supply-modal").classList.remove("hidden");
+      document.getElementById("edit-supply-modal").classList.add("flex");
+    };
+    window.closeEditSupplyModal = () => {
+      document.getElementById("edit-supply-modal").classList.add("hidden");
+      document.getElementById("edit-supply-modal").classList.remove("flex");
+    };
+    window.saveEditedSupply = () => {
+      const id = document.getElementById("edit-sup-id").value;
+      const s = state.supplies.find(x => x.id === id);
+      if (!s) return;
+      const name = document.getElementById("edit-sup-name").value.trim();
+      if (!name) return showToast("El nombre no puede estar vacío", true);
+      s.name = name;
+      s.unit = document.getElementById("edit-sup-unit").value.trim() || "unid";
+      s.cost = parseFloat(document.getElementById("edit-sup-cost").value) || 0;
+      s.stock = Math.max(0, parseFloat(document.getElementById("edit-sup-stock").value) || 0);
+      s.min = Math.max(0, parseFloat(document.getElementById("edit-sup-min").value) || 0);
+      closeEditSupplyModal();
+      saveState();
+      showToast("Insumo actualizado");
+    };
+    window.deleteSupply = (id) => {
+      const s = state.supplies.find(x => x.id === id);
+      if (!s) return;
+      state.supplies = state.supplies.filter(x => x.id !== id);
+      state.products.forEach(p => {
+        if (p.recipe) p.recipe = p.recipe.filter(r => r.supplyId !== id);
+      });
+      saveState();
+      showToast("Insumo eliminado");
+    };
+    window.addWaste = () => {
+      const supId = document.getElementById("waste-supply").value;
+      const qty = parseFloat(document.getElementById("waste-qty").value) || 0;
+      const reason = document.getElementById("waste-reason").value.trim() || "Falla de producción";
+      const sup = state.supplies.find(s => s.id === supId);
+      if (!sup || qty <= 0) return showToast("Selecciona insumo y cantidad válida", true);
+      sup.stock = Math.max(0, Number((sup.stock - qty).toFixed(2)));
+      state.wastes.unshift({
+        id: "w_" + Date.now(),
+        date: new Date().toLocaleDateString("es-CL"),
+        supplyName: sup.name,
+        qty,
+        costLost: sup.cost * qty,
+        reason
+      });
+      document.getElementById("waste-reason").value = "";
+      saveState();
+      showToast("Merma descontada del stock");
+    };
+    window.deleteWaste = (id) => {
+      const w = state.wastes.find(x => x.id === id);
+      if (!w) return;
+      const sup = state.supplies.find(s => s.name === w.supplyName);
+      if (sup) sup.stock = Number((sup.stock + (Number(w.qty) || 0)).toFixed(2));
+      state.wastes = state.wastes.filter(x => x.id !== id);
+      saveState();
+      showToast("Merma deshecha y stock devuelto");
+    };
+
+    // --- PROVEEDORES (CREAR, EDITAR Y ELIMINAR) ---
+    window.addProvider = () => {
+      const name = document.getElementById("prov-name").value.trim();
+      if (!name) return showToast("Escribe el nombre del proveedor", true);
+      state.providers.push({
+        id: "prov_" + Date.now(),
+        name,
+        contact: document.getElementById("prov-contact").value.trim()
+      });
+      document.getElementById("prov-name").value = "";
+      document.getElementById("prov-contact").value = "";
+      saveState();
+      showToast("Proveedor guardado");
+    };
+    window.openEditProvider = (id) => {
+      const p = state.providers.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("edit-prov-id").value = p.id;
+      document.getElementById("edit-prov-name").value = p.name;
+      document.getElementById("edit-prov-contact").value = p.contact || "";
+      document.getElementById("edit-provider-modal").classList.remove("hidden");
+      document.getElementById("edit-provider-modal").classList.add("flex");
+    };
+    window.closeEditProviderModal = () => {
+      document.getElementById("edit-provider-modal").classList.add("hidden");
+      document.getElementById("edit-provider-modal").classList.remove("flex");
+    };
+    window.saveEditedProvider = () => {
+      const id = document.getElementById("edit-prov-id").value;
+      const p = state.providers.find(x => x.id === id);
+      if (!p) return;
+      const name = document.getElementById("edit-prov-name").value.trim();
+      if (!name) return showToast("El nombre no puede estar vacío", true);
+      p.name = name;
+      p.contact = document.getElementById("edit-prov-contact").value.trim();
+      closeEditProviderModal();
+      saveState();
+      showToast("Proveedor actualizado");
+    };
+    window.deleteProvider = (id) => {
+      state.providers = state.providers.filter(x => x.id !== id);
+      saveState();
+      showToast("Proveedor eliminado");
+    };
+
+    // --- COMPRAS / FACTURAS MULTI-PRODUCTO (CREAR, EDITAR Y ELIMINAR) ---
+    function normalizePurchase(pu) {
+      if (Array.isArray(pu.items) && pu.items.length > 0) return pu;
+      const sup = state.supplies.find(s => s.name === pu.supplyName);
+      return {
+        ...pu,
+        docType: pu.docType || "Boleta / Sin doc",
+        docNum: pu.docNum || "",
+        shipping: pu.shipping || 0,
+        items: [{
+          supplyId: sup ? sup.id : "",
+          supplyName: pu.supplyName || "Insumo",
+          qty: Number(pu.qty) || 1,
+          itemTotal: (Number(pu.totalPaid) || 0) - (Number(pu.shipping) || 0),
+          newUnitCost: Number(pu.newUnitCost) || 0,
+          prevStock: null,
+          prevCost: null
+        }]
+      };
+    }
+
+    function applyPurchaseItemsToStock(items, shipping, docType) {
+      const ivaFactor = docType === "Factura" ? (1 + (Number(state.settings.ivaRate) || 19) / 100) : 1;
+      const itemsSum = items.reduce((s, it) => s + (Number(it.itemTotal) || 0), 0);
+
+      return items.map(it => {
+        const sup = state.supplies.find(s => s.id === it.supplyId) || state.supplies.find(s => s.name === it.supplyName);
+        const qty = Number(it.qty) || 0;
+        const itemTotal = Number(it.itemTotal) || 0;
+        const share = itemsSum > 0 ? (itemTotal / itemsSum) : (1 / items.length);
+        const itemShipping = (Number(shipping) || 0) * share;
+        const netTotal = (itemTotal + itemShipping) / ivaFactor;
+        const newUnitCost = qty > 0 ? (netTotal / qty) : 0;
+
+        let prevStock = 0;
+        let prevCost = 0;
+
+        if (sup && qty > 0) {
+          prevStock = sup.stock;
+          prevCost = sup.cost;
+          const oldVal = sup.stock * sup.cost;
+          const newVal = qty * newUnitCost;
+          const totalUnits = sup.stock + qty;
+          sup.cost = totalUnits > 0 ? Math.round((oldVal + newVal) / totalUnits) : Math.round(newUnitCost);
+          sup.stock = Number(totalUnits.toFixed(2));
+        }
+
+        return {
+          supplyId: sup ? sup.id : it.supplyId,
+          supplyName: sup ? sup.name : it.supplyName,
+          qty,
+          itemTotal,
+          newUnitCost: Math.round(newUnitCost),
+          prevStock,
+          prevCost
+        };
+      });
+    }
+
+    function revertPurchaseFromStock(pu) {
+      const norm = normalizePurchase(pu);
+      norm.items.forEach(it => {
+        const sup = state.supplies.find(s => s.id === it.supplyId) || state.supplies.find(s => s.name === it.supplyName);
+        if (!sup) return;
+        const qty = Number(it.qty) || 0;
+        if (it.prevStock !== null && it.prevStock !== undefined && it.prevCost !== null && it.prevCost !== undefined) {
+          const deltaSince = sup.stock - (it.prevStock + qty);
+          sup.stock = Math.max(0, Number((it.prevStock + deltaSince).toFixed(2)));
+          sup.cost = it.prevCost;
+        } else {
+          sup.stock = Math.max(0, Number((sup.stock - qty).toFixed(2)));
+        }
+      });
+    }
+
+    window.addPurchaseItemToCart = () => {
+      const supId = document.getElementById("pur-supply").value;
+      const qty = parseFloat(document.getElementById("pur-qty").value) || 0;
+      const itemTotal = parseFloat(document.getElementById("pur-total").value) || 0;
+      const sup = state.supplies.find(s => s.id === supId);
+      if (!sup || qty <= 0) return showToast("Selecciona insumo y cantidad válida", true);
+
+      const existing = tempPurchaseCart.find(x => x.supplyId === supId);
+      if (existing) {
+        existing.qty = Number((existing.qty + qty).toFixed(2));
+        existing.itemTotal += itemTotal;
+      } else {
+        tempPurchaseCart.push({
+          supplyId: sup.id,
+          supplyName: sup.name,
+          unit: sup.unit,
+          qty,
+          itemTotal
+        });
+      }
+      document.getElementById("pur-qty").value = "1";
+      document.getElementById("pur-total").value = "0";
+      renderPurchaseCart();
+    };
+
+    window.removePurchaseCartItem = (idx) => {
+      tempPurchaseCart.splice(idx, 1);
+      renderPurchaseCart();
+    };
+
+    window.renderPurchaseCart = () => {
+      const listEl = document.getElementById("pur-cart-list");
+      const grandEl = document.getElementById("pur-cart-grand-total");
+      if (!listEl || !grandEl) return;
+
+      const shipping = parseFloat(document.getElementById("pur-shipping").value) || 0;
+      const docType = document.getElementById("pur-doc").value;
+      const ivaFactor = docType === "Factura" ? (1 + (Number(state.settings.ivaRate) || 19) / 100) : 1;
+      const itemsSum = tempPurchaseCart.reduce((s, it) => s + (Number(it.itemTotal) || 0), 0);
+
+      if (tempPurchaseCart.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-petrol/60 italic">Aún no agregas productos a esta compra. Selecciona un insumo arriba y pulsa "+ Añadir".</p>`;
+        grandEl.textContent = formatCLP(shipping);
+        return;
+      }
+
+      listEl.innerHTML = tempPurchaseCart.map((it, idx) => {
+        const share = itemsSum > 0 ? (it.itemTotal / itemsSum) : (1 / tempPurchaseCart.length);
+        const netEst = (it.itemTotal + shipping * share) / ivaFactor;
+        const unitEst = it.qty > 0 ? Math.round(netEst / it.qty) : 0;
+        return `
+          <div class="p-2.5 rounded-xl bg-white border border-mint flex items-center justify-between gap-2">
+            <div>
+              <span class="font-semibold text-petrol">${it.qty} ${it.unit || "unid"} · ${it.supplyName}</span>
+              <span class="text-[11px] text-petrol/65 block">Subtotal: ${formatCLP(it.itemTotal)} · Costo unit. neto est.: <strong>${formatCLP(unitEst)}</strong></span>
+            </div>
+            <button type="button" onclick="removePurchaseCartItem(${idx})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold">×</button>
+          </div>
+        `;
+      }).join("");
+
+      grandEl.textContent = formatCLP(itemsSum + shipping);
+    };
+
+    window.registerPurchase = () => {
+      const provId = document.getElementById("pur-provider").value;
+      const prov = state.providers.find(p => p.id === provId);
+      const docType = document.getElementById("pur-doc").value;
+      const docNum = document.getElementById("pur-docnum").value.trim();
+      const shipping = parseFloat(document.getElementById("pur-shipping").value) || 0;
+
+      let itemsToSave = [...tempPurchaseCart];
+      if (itemsToSave.length === 0) {
+        const supId = document.getElementById("pur-supply").value;
+        const qty = parseFloat(document.getElementById("pur-qty").value) || 0;
+        const itemTotal = parseFloat(document.getElementById("pur-total").value) || 0;
+        const sup = state.supplies.find(s => s.id === supId);
+        if (sup && qty > 0) {
+          itemsToSave.push({ supplyId: sup.id, supplyName: sup.name, unit: sup.unit, qty, itemTotal });
+        }
+      }
+
+      if (itemsToSave.length === 0) return showToast("Agrega al menos un producto a la compra", true);
+
+      const processedItems = applyPurchaseItemsToStock(itemsToSave, shipping, docType);
+      const itemsSum = processedItems.reduce((s, it) => s + it.itemTotal, 0);
+
+      state.purchases.unshift({
+        id: "pur_" + Date.now(),
+        date: new Date().toLocaleDateString("es-CL"),
+        providerId: prov ? prov.id : "",
+        providerName: prov ? prov.name : "Proveedor",
+        docType,
+        docNum,
+        shipping,
+        totalPaid: itemsSum + shipping,
+        items: processedItems
+      });
+
+      tempPurchaseCart = [];
+      document.getElementById("pur-docnum").value = "";
+      document.getElementById("pur-shipping").value = "0";
+      document.getElementById("pur-qty").value = "1";
+      document.getElementById("pur-total").value = "0";
+      renderPurchaseCart();
+      saveState();
+      showToast(`Compra registrada (${processedItems.length} producto${processedItems.length > 1 ? "s" : ""}) · Stock actualizado`);
+    };
+
+    window.openEditPurchase = (id) => {
+      const rawPu = state.purchases.find(x => x.id === id);
+      if (!rawPu) return;
+      const pu = normalizePurchase(rawPu);
+
+      document.getElementById("edit-pur-id").value = pu.id;
+      document.getElementById("edit-pur-provider").innerHTML = state.providers.map(p =>
+        `<option value="${p.id}" ${(p.id === pu.providerId || p.name === pu.providerName) ? "selected" : ""}>${p.name}</option>`
+      ).join("");
+      document.getElementById("edit-pur-doc").value = pu.docType || "Factura";
+      document.getElementById("edit-pur-docnum").value = pu.docNum || "";
+      document.getElementById("edit-pur-date").value = pu.date || new Date().toLocaleDateString("es-CL");
+      document.getElementById("edit-pur-shipping").value = pu.shipping || 0;
+
+      document.getElementById("edit-pur-add-supply").innerHTML = state.supplies.map(s =>
+        `<option value="${s.id}">${s.name} (${s.unit})</option>`
+      ).join("");
+
+      editPurchaseItems = structuredClone(pu.items);
+      renderEditPurchaseItems();
+
+      document.getElementById("edit-purchase-modal").classList.remove("hidden");
+      document.getElementById("edit-purchase-modal").classList.add("flex");
+    };
+
+    window.closeEditPurchaseModal = () => {
+      document.getElementById("edit-purchase-modal").classList.add("hidden");
+      document.getElementById("edit-purchase-modal").classList.remove("flex");
+    };
+
+    window.updateEditPurchaseItemField = (idx, field, value) => {
+      if (!editPurchaseItems[idx]) return;
+      editPurchaseItems[idx][field] = parseFloat(value) || 0;
+      const shipping = parseFloat(document.getElementById("edit-pur-shipping").value) || 0;
+      const itemsSum = editPurchaseItems.reduce((s, it) => s + (Number(it.itemTotal) || 0), 0);
+      document.getElementById("edit-pur-summary").textContent = `Total Compra: ${formatCLP(itemsSum + shipping)}`;
+    };
+
+    window.removeEditPurchaseItem = (idx) => {
+      editPurchaseItems.splice(idx, 1);
+      renderEditPurchaseItems();
+    };
+
+    window.addItemToEditPurchase = () => {
+      const supId = document.getElementById("edit-pur-add-supply").value;
+      const qty = parseFloat(document.getElementById("edit-pur-add-qty").value) || 0;
+      const itemTotal = parseFloat(document.getElementById("edit-pur-add-total").value) || 0;
+      const sup = state.supplies.find(s => s.id === supId);
+      if (!sup || qty <= 0) return showToast("Selecciona insumo y cantidad válida", true);
+
+      editPurchaseItems.push({
+        supplyId: sup.id,
+        supplyName: sup.name,
+        qty,
+        itemTotal,
+        newUnitCost: 0,
+        prevStock: null,
+        prevCost: null
+      });
+      document.getElementById("edit-pur-add-qty").value = "1";
+      document.getElementById("edit-pur-add-total").value = "0";
+      renderEditPurchaseItems();
+    };
+
+    window.renderEditPurchaseItems = () => {
+      const container = document.getElementById("edit-pur-items-list");
+      const shipping = parseFloat(document.getElementById("edit-pur-shipping").value) || 0;
+      const itemsSum = editPurchaseItems.reduce((s, it) => s + (Number(it.itemTotal) || 0), 0);
+      document.getElementById("edit-pur-summary").textContent = `Total Compra: ${formatCLP(itemsSum + shipping)}`;
+
+      if (editPurchaseItems.length === 0) {
+        container.innerHTML = `<p class="text-xs text-rose-600">Debes dejar al menos 1 producto en la compra.</p>`;
+        return;
+      }
+
+      container.innerHTML = editPurchaseItems.map((it, idx) => `
+        <div class="p-2.5 rounded-xl bg-white border border-mint grid grid-cols-12 gap-2 items-center text-xs">
+          <div class="col-span-12 sm:col-span-5 font-semibold text-petrol truncate">${it.supplyName}</div>
+          <div class="col-span-5 sm:col-span-3">
+            <label class="text-[10px] text-petrol/60 block">Cantidad</label>
+            <input type="number" step="0.01" min="0.01" value="${it.qty}" onchange="updateEditPurchaseItemField(${idx}, 'qty', this.value)" class="input-carolette py-1 px-2 text-xs" />
+          </div>
+          <div class="col-span-5 sm:col-span-3">
+            <label class="text-[10px] text-petrol/60 block">Total Ítem ($)</label>
+            <input type="number" min="0" value="${it.itemTotal}" onchange="updateEditPurchaseItemField(${idx}, 'itemTotal', this.value)" class="input-carolette py-1 px-2 text-xs" />
+          </div>
+          <div class="col-span-2 sm:col-span-1 text-right pt-3">
+            <button type="button" onclick="removeEditPurchaseItem(${idx})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold">×</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    window.saveEditedPurchase = () => {
+      const id = document.getElementById("edit-pur-id").value;
+      const idx = state.purchases.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (editPurchaseItems.length === 0) return showToast("La compra debe tener al menos 1 producto", true);
+
+      revertPurchaseFromStock(state.purchases[idx]);
+
+      const provId = document.getElementById("edit-pur-provider").value;
+      const prov = state.providers.find(p => p.id === provId);
+      const docType = document.getElementById("edit-pur-doc").value;
+      const docNum = document.getElementById("edit-pur-docnum").value.trim();
+      const date = document.getElementById("edit-pur-date").value.trim() || state.purchases[idx].date;
+      const shipping = parseFloat(document.getElementById("edit-pur-shipping").value) || 0;
+
+      const processedItems = applyPurchaseItemsToStock(editPurchaseItems, shipping, docType);
+      const itemsSum = processedItems.reduce((s, it) => s + it.itemTotal, 0);
+
+      state.purchases[idx] = {
+        ...state.purchases[idx],
+        date,
+        providerId: prov ? prov.id : "",
+        providerName: prov ? prov.name : "Proveedor",
+        docType,
+        docNum,
+        shipping,
+        totalPaid: itemsSum + shipping,
+        items: processedItems
+      };
+
+      closeEditPurchaseModal();
+      saveState();
+      showToast("Compra actualizada y stock recalculado");
+    };
+
+    window.deletePurchase = (id) => {
+      const pu = state.purchases.find(x => x.id === id);
+      if (!pu) return;
+      revertPurchaseFromStock(pu);
+      state.purchases = state.purchases.filter(x => x.id !== id);
+      saveState();
+      showToast("Compra eliminada y stock revertido");
+    };
+
+    // --- PEDIDOS Y COTIZACIONES ---
+    window.updateOrderPreview = () => {
+      const prod = state.products.find(p => p.id === document.getElementById("ord-product").value);
+      const qty = parseInt(document.getElementById("ord-qty").value) || 1;
+      const docType = document.getElementById("ord-doc").value;
+      if (!prod) return;
+      const m = getProductMetrics(prod);
+      const net = m.netPrice * qty;
+      const iva = docType === "Sin documento" ? 0 : net * ((state.settings.ivaRate || 19) / 100);
+      const total = net + iva;
+      document.getElementById("ord-price-preview").textContent = `Neto: ${formatCLP(net)} · IVA: ${formatCLP(iva)} · Total: ${formatCLP(total)}`;
+    };
+
+    function deductOrderStock(prod, qty) {
+      if (!prod || prod.type !== "physical") return;
+      (prod.recipe || []).forEach(item => {
+        const sup = state.supplies.find(s => s.id === item.supplyId);
+        if (sup) sup.stock = Math.max(0, Number((sup.stock - item.qty * qty).toFixed(2)));
+      });
+    }
+
+    window.addOrder = () => {
+      const client = document.getElementById("ord-client").value.trim() || "Cliente General";
+      const prod = state.products.find(p => p.id === document.getElementById("ord-product").value);
+      if (!prod) return showToast("Crea primero un producto", true);
+      const qty = parseInt(document.getElementById("ord-qty").value) || 1;
+      const status = document.getElementById("ord-status").value;
+      const docType = document.getElementById("ord-doc").value;
+      const m = getProductMetrics(prod);
+      const net = Math.round(m.netPrice * qty);
+      const iva = docType === "Sin documento" ? 0 : Math.round(net * ((state.settings.ivaRate || 19) / 100));
+      const total = net + iva;
+      const costTotal = Math.round(m.totalCost * qty);
+      const stockDeducted = status !== "Cotizado";
+
+      if (stockDeducted) deductOrderStock(prod, qty);
+
+      state.orders.unshift({
+        id: "ord_" + Date.now(),
+        date: new Date().toLocaleDateString("es-CL"),
+        client,
+        contact: document.getElementById("ord-contact").value.trim(),
+        productId: prod.id,
+        productName: prod.name,
+        qty,
+        unitNet: Math.round(m.netPrice),
+        net,
+        iva,
+        total,
+        costTotal,
+        status,
+        docType,
+        channel: document.getElementById("ord-channel").value,
+        delivery: document.getElementById("ord-delivery").value,
+        notes: document.getElementById("ord-notes").value.trim(),
+        stockDeducted
+      });
+
+      document.getElementById("ord-client").value = "";
+      document.getElementById("ord-contact").value = "";
+      document.getElementById("ord-notes").value = "";
+      saveState();
+      showToast(stockDeducted ? "Pedido registrado y stock descontado" : "Cotización guardada");
+    };
+
+    window.changeOrderStatus = (id, newStatus) => {
+      const ord = state.orders.find(o => o.id === id);
+      if (!ord) return;
+      ord.status = newStatus;
+      if (!ord.stockDeducted && newStatus !== "Cotizado") {
+        const prod = state.products.find(p => p.id === ord.productId);
+        deductOrderStock(prod, ord.qty);
+        ord.stockDeducted = true;
+        showToast("Estado actualizado y stock descontado");
+      } else {
+        showToast("Estado actualizado");
+      }
+      saveState();
+    };
+
+    window.openQuote = (id) => {
+      const ord = state.orders.find(o => o.id === id);
+      if (!ord) return;
+      const today = new Date();
+      const valid = new Date(today.getTime() + 5 * 86400000);
+      document.getElementById("q-company").textContent = state.settings.company;
+      document.getElementById("q-rut").textContent = state.settings.rut;
+      document.getElementById("q-wsp").textContent = state.settings.whatsapp;
+      document.getElementById("q-date").textContent = ord.date;
+      document.getElementById("q-valid").textContent = valid.toLocaleDateString("es-CL");
+      document.getElementById("q-client").textContent = ord.client;
+      document.getElementById("q-contact").textContent = ord.contact || "";
+      document.getElementById("q-item-name").textContent = "• " + ord.productName;
+      document.getElementById("q-item-notes").textContent = ord.notes || "";
+      document.getElementById("q-item-qty").textContent = ord.qty;
+      document.getElementById("q-item-unit").textContent = formatCLP(ord.unitNet);
+      document.getElementById("q-item-sub").textContent = formatCLP(ord.net);
+      document.getElementById("q-net").textContent = formatCLP(ord.net);
+      document.getElementById("q-iva").textContent = formatCLP(ord.iva);
+      document.getElementById("q-total").textContent = formatCLP(ord.total);
+      document.getElementById("q-terms").textContent = state.settings.terms;
+      document.getElementById("q-bank").textContent = state.settings.bank;
+
+      document.getElementById("quote-modal").classList.remove("hidden");
+      document.getElementById("quote-modal").classList.add("flex");
+    };
+    window.closeQuoteModal = () => {
+      document.getElementById("quote-modal").classList.add("hidden");
+      document.getElementById("quote-modal").classList.remove("flex");
+    };
+
+    // --- CONFIGURACIÓN ---
+    window.saveSettings = () => {
+      state.settings.minuteRate = parseFloat(document.getElementById("set-minute").value) || 140;
+      state.settings.ivaRate = parseFloat(document.getElementById("set-iva").value) || 19;
+      state.settings.fixedMonthly = parseFloat(document.getElementById("set-fixed").value) || 0;
+      state.settings.pin = document.getElementById("set-pin").value.trim() || "1234";
+      state.settings.company = document.getElementById("set-company").value.trim();
+      state.settings.rut = document.getElementById("set-rut").value.trim();
+      state.settings.whatsapp = document.getElementById("set-wsp").value.trim();
+      state.settings.bank = document.getElementById("set-bank").value;
+      state.settings.terms = document.getElementById("set-terms").value;
+      saveState();
+      showToast("Configuración guardada");
+    };
+
+    window.addListOption = (key, inputId) => {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) return;
+      state.settings[key].push(val);
+      document.getElementById(inputId).value = "";
+      saveState();
+    };
+    window.removeListOption = (key, idx) => {
+      state.settings[key].splice(idx, 1);
+      saveState();
+    };
+
+    window.connectCustomFirebase = () => {
+      try {
+        let raw = document.getElementById("firebase-config-input").value.trim();
+        raw = raw.replace(/^[^{]*/, "").replace(/[^}]*$/, "");
+        raw = raw.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) throw new Error("Faltan campos");
+        localStorage.setItem("carolette_fb_cfg", JSON.stringify(parsed));
+        initFirebase(parsed);
+        showToast("Firebase conectado correctamente");
+      } catch (e) {
+        showToast("Formato inválido. Revisa las llaves { ... }", true);
+      }
+    };
+
+    window.exportBackup = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `respaldo-carolette-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+
+    // --- RENDER GENERAL ---
+    function renderAll() {
+      renderPublicCatalog();
+
+      // KPIs Dashboard
+      const confirmedOrders = state.orders.filter(o => o.status !== "Cotizado");
+      const totalSales = confirmedOrders.reduce((s, o) => s + (o.total || 0), 0);
+      const totalNet = confirmedOrders.reduce((s, o) => s + (o.net || 0), 0);
+      const totalIva = confirmedOrders.reduce((s, o) => s + (o.iva || 0), 0);
+      const totalCost = confirmedOrders.reduce((s, o) => s + (o.costTotal || 0), 0);
+      const grossProfit = totalNet - totalCost;
+      const totalWaste = state.wastes.reduce((s, w) => s + (w.costLost || 0), 0);
+      const netReal = grossProfit - (state.settings.fixedMonthly || 0) - totalWaste;
+
+      document.getElementById("kpi-sales").textContent = formatCLP(totalSales);
+      document.getElementById("kpi-sales-net").textContent = `Neto: ${formatCLP(totalNet)} · IVA: ${formatCLP(totalIva)}`;
+      document.getElementById("kpi-gross").textContent = formatCLP(grossProfit);
+      document.getElementById("kpi-net-profit").textContent = formatCLP(netReal);
+      document.getElementById("kpi-fixed-info").textContent = `Gastos fijos: ${formatCLP(state.settings.fixedMonthly)}`;
+      document.getElementById("kpi-waste").textContent = formatCLP(totalWaste);
+      document.getElementById("kpi-waste-count").textContent = `${state.wastes.length} registros de falla`;
+
+      // Alertas stock bajo
+      const lowSup = state.supplies.filter(s => s.stock <= s.min);
+      document.getElementById("dash-low-stock").innerHTML = lowSup.length === 0
+        ? `<p class="text-petrol/60">✓ Todos tus insumos tienen stock saludable.</p>`
+        : lowSup.map(s => `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex justify-between"><span>${s.name}</span><strong class="text-rose-700">${s.stock} ${s.unit}</strong></div>`).join("");
+
+      // Pedidos activos
+      const activeOrds = state.orders.filter(o => o.status !== "Entregado").slice(0, 5);
+      document.getElementById("dash-active-orders").innerHTML = activeOrds.length === 0
+        ? `<p class="text-petrol/60">No hay pedidos pendientes en este momento.</p>`
+        : activeOrds.map(o => `<div class="p-2.5 rounded-xl bg-mint/30 flex justify-between items-center"><span><strong>${o.client}</strong> · ${o.qty}x ${o.productName}</span><span class="px-2 py-0.5 rounded-full bg-white text-[11px] font-semibold">${o.status}</span></div>`).join("");
+
+      // Selects dinámicos
+      const supOptions = state.supplies.map(s => `<option value="${s.id}">${s.name} (${formatCLP(s.cost)}/${s.unit})</option>`).join("");
+      document.getElementById("recipe-supply-select").innerHTML = supOptions;
+      document.getElementById("waste-supply").innerHTML = supOptions;
+      document.getElementById("pur-supply").innerHTML = supOptions;
+
+      document.getElementById("pur-provider").innerHTML = state.providers.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      document.getElementById("ord-product").innerHTML = state.products.map(p => {
+        const m = getProductMetrics(p);
+        return `<option value="${p.id}">${p.name} (${formatCLP(m.finalPrice)})</option>`;
+      }).join("");
+      document.getElementById("ord-channel").innerHTML = state.settings.channels.map(c => `<option value="${c}">${c}</option>`).join("");
+      document.getElementById("ord-delivery").innerHTML = state.settings.deliveries.map(d => `<option value="${d}">${d}</option>`).join("");
+
+      updateOrderPreview();
+      recalcProductForm();
+      renderPurchaseCart();
+
+      // Tabla Inventario con Editar y Eliminar
+      document.getElementById("supplies-table-body").innerHTML = state.supplies.map(s => `
+        <tr class="${s.stock <= s.min ? "bg-rose-50/60" : ""}">
+          <td class="py-2.5 px-2 font-medium">${s.name}</td>
+          <td class="py-2.5 px-2 font-bold">${s.stock} ${s.unit}</td>
+          <td class="py-2.5 px-2 text-petrol/60">${s.min} ${s.unit}</td>
+          <td class="py-2.5 px-2">${formatCLP(s.cost)}</td>
+          <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">
+            <button onclick="adjustStock('${s.id}', 1)" class="px-2 py-1 rounded-lg bg-mint font-bold">+1</button>
+            <button onclick="adjustStock('${s.id}', -1)" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold">-1</button>
+            <button onclick="openEditSupply('${s.id}')" class="px-2.5 py-1 rounded-lg bg-lilac/40 text-petrol font-medium">✏️ Editar</button>
+            <button onclick="deleteSupply('${s.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600" title="Eliminar insumo">🗑️</button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Historial Mermas con Deshacer
+      const wasteHistEl = document.getElementById("waste-history-list");
+      if (wasteHistEl) {
+        wasteHistEl.innerHTML = state.wastes.length === 0
+          ? `<p class="text-petrol/60">No hay mermas registradas.</p>`
+          : state.wastes.slice(0, 10).map(w => `
+            <div class="p-2.5 rounded-xl bg-rose-50/60 border border-rose-200 flex items-center justify-between gap-2">
+              <span>${w.date} · <strong>${w.supplyName}</strong> (-${w.qty}) · <span class="text-petrol/70">${w.reason}</span> (${formatCLP(w.costLost)})</span>
+              <button onclick="deleteWaste('${w.id}')" class="px-2.5 py-1 rounded-lg bg-white text-rose-600 border border-rose-200 text-[11px] font-medium shrink-0">Deshacer</button>
+            </div>
+          `).join("");
+      }
+
+      // Lista Productos Admin
+      document.getElementById("admin-products-list").innerHTML = state.products.map(p => {
+        const m = getProductMetrics(p);
+        return `
+          <div class="card-soft p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-mint">${p.category}</span>
+                <span class="text-[11px] font-medium">${p.type === "digital" ? "Digital" : `Stock prod: ${m.availableStock}`}</span>
+              </div>
+              <h4 class="font-display text-sm font-bold text-petrol">${p.name}</h4>
+              <p class="text-[11px] text-petrol/70 mt-1">Costo fab: ${formatCLP(m.totalCost)} · Neto: ${formatCLP(m.netPrice)} · <strong>PVP IVA: ${formatCLP(m.finalPrice)}</strong></p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-mint text-[11px]">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" ${p.showPublic ? "checked" : ""} onchange="toggleProductPublic('${p.id}')" class="accent-petrol" />
+                <span>Visible en Web</span>
+              </label>
+              <div class="flex gap-1.5">
+                <button onclick="copyProductLink('${p.id}')" class="px-2.5 py-1 rounded-lg bg-mint text-petrol font-medium">🔗 Link WSP</button>
+                <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Tabla Pedidos
+      document.getElementById("orders-table-body").innerHTML = state.orders.map(o => `
+        <tr>
+          <td class="py-2.5 px-2 whitespace-nowrap">${o.date}</td>
+          <td class="py-2.5 px-2 font-semibold">${o.client}</td>
+          <td class="py-2.5 px-2">${o.qty}x ${o.productName}</td>
+          <td class="py-2.5 px-2 text-[11px]">${o.channel}<br><span class="text-petrol/60">${o.delivery}</span></td>
+          <td class="py-2.5 px-2"><strong>${formatCLP(o.total)}</strong><br><span class="text-[10px] text-petrol/60">${o.docType}</span></td>
+          <td class="py-2.5 px-2">
+            <select onchange="changeOrderStatus('${o.id}', this.value)" class="border border-mint rounded-lg px-2 py-1 text-[11px] bg-white">
+              ${["Cotizado", "Abonado / Pagado", "En confección", "Listo para entrega", "Entregado"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+          <td class="py-2.5 px-2 text-right">
+            <button onclick="openQuote('${o.id}')" class="btn-lavender px-2.5 py-1 rounded-lg text-[11px]">📄 Cotización PDF</button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Proveedores Editables
+      document.getElementById("providers-list").innerHTML = state.providers.length === 0
+        ? `<p class="text-petrol/60">No hay proveedores registrados.</p>`
+        : state.providers.map(p => `
+          <div class="p-2.5 rounded-xl bg-mint/30 border border-mint/80 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <strong class="block truncate text-petrol">${p.name}</strong>
+              <span class="text-[11px] text-petrol/65 block truncate">${p.contact || "Sin contacto"}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openEditProvider('${p.id}')" class="px-2 py-1 rounded-lg bg-white border border-mint text-petrol font-medium" title="Editar proveedor">✏️</button>
+              <button onclick="deleteProvider('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600" title="Eliminar proveedor">🗑️</button>
+            </div>
+          </div>
+        `).join("");
+
+      // Historial de Compras Multi-producto Editable
+      document.getElementById("purchases-history").innerHTML = state.purchases.length === 0
+        ? `<p class="text-petrol/60">Aún no hay compras registradas.</p>`
+        : state.purchases.map(rawPu => {
+          const pu = normalizePurchase(rawPu);
+          const itemsSummary = pu.items.map(it =>
+            `<span class="inline-block px-2 py-0.5 rounded-md bg-white border border-mint text-[11px]">${it.qty} × ${it.supplyName} <span class="text-petrol/60">(Unit: ${formatCLP(it.newUnitCost)})</span></span>`
+          ).join(" ");
+          return `
+            <div class="p-3 rounded-2xl bg-mint/25 border border-mint space-y-2">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-petrol/60">${pu.date} · ${pu.docType}${pu.docNum ? ` #${pu.docNum}` : ""}</span>
+                  <p class="font-bold text-petrol text-xs">${pu.providerName} · Total: ${formatCLP(pu.totalPaid)} ${pu.shipping > 0 ? `<span class="font-normal text-petrol/65">(Envío: ${formatCLP(pu.shipping)})</span>` : ""}</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openEditPurchase('${pu.id}')" class="px-2.5 py-1 rounded-lg bg-lilac/40 text-petrol font-medium text-[11px]">✏️ Editar</button>
+                  <button onclick="deletePurchase('${pu.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px]" title="Eliminar compra">🗑️</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${itemsSummary}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      // Inputs Configuración
+      document.getElementById("set-minute").value = state.settings.minuteRate;
+      document.getElementById("set-iva").value = state.settings.ivaRate;
+      document.getElementById("set-fixed").value = state.settings.fixedMonthly;
+      document.getElementById("set-pin").value = state.settings.pin;
+      document.getElementById("set-company").value = state.settings.company;
+      document.getElementById("set-rut").value = state.settings.rut;
+      document.getElementById("set-wsp").value = state.settings.whatsapp;
+      document.getElementById("set-bank").value = state.settings.bank;
+      document.getElementById("set-terms").value = state.settings.terms;
+
+      document.getElementById("channels-tags").innerHTML = state.settings.channels.map((c, i) => `
+        <span class="px-2.5 py-1 rounded-full bg-mint text-xs flex items-center gap-1.5">${c} <button onclick="removeListOption('channels', ${i})" class="text-rose-600 font-bold">×</button></span>
+      `).join("");
+      document.getElementById("deliveries-tags").innerHTML = state.settings.deliveries.map((d, i) => `
+        <span class="px-2.5 py-1 rounded-full bg-lilac/40 text-xs flex items-center gap-1.5">${d} <button onclick="removeListOption('deliveries', ${i})" class="text-rose-600 font-bold">×</button></span>
+      `).join("");
+    }
+
+    initFirebase();
+    renderAll();
+  </script>
+</body>
+</html>
